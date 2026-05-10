@@ -2,7 +2,7 @@
 // @name                 Bilibili Live URL Copy
 // @name:zh-CN           Bilibili 直播流链接复制器
 // @namespace            https://github.com/TZFC
-// @version              1.1
+// @version              2.0.0
 // @description          Dropdown lists QNs from current_qn + accept_qn. Default selection = lowest fMP4 QN. On copy, query Bilibili gateway with that QN to get the correct URL/host. Prefers HLS fMP4.
 // @description:zh-CN    下拉列出 current_qn + accept_qn。默认选中最低 fMP4 清晰度。点击复制时按所选清晰度请求网关返回正确 URL/主机。偏好 HLS fMP4。
 // @author               tianzifangchen
@@ -273,13 +273,13 @@
 
     inject_styles();
 
-    const container =
-      await wait_for_element('#head-info-vm .lower-row .right-ctnr', 180000) ||
-      await wait_for_element('#head-info-vm .lower-row', 10000);
-    if (!container) return;
+    const row_container = await wait_for_element('#head-info-vm .normal-row-ctnr', 180000) ||
+      await wait_for_element('#head-info-vm .rows-ctnr', 180000) ||
+      await wait_for_element('#head-info-vm .right-fixed-modules', 180000);
+    if (!row_container) return;
 
     const { wrap, btn, sel } = create_controls();
-    container.appendChild(wrap);
+    row_container.appendChild(wrap);
 
     const room_id = get_room_id();
     if (!room_id) { btn.textContent = '未获取房间号'; return; }
